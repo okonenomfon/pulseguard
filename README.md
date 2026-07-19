@@ -95,7 +95,7 @@ tests/                 Vitest unit tests
 
 - **Storage**: ships with a JSON-file store so it runs anywhere with zero
   external dependencies. The `Store` interface is the seam for swapping in
-  Postgres or TimescaleDB for real production volume — nothing above that
+  Postgres or TimescaleDB for real production volume, nothing above that
   layer would need to change.
 - **Rate limiting**: in-memory, per-instance. Fine for a single node; would
   move to a Redis-backed limiter before running this horizontally scaled.
