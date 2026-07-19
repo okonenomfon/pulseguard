@@ -22,7 +22,7 @@ Each `(service, metric)` pair gets its own running baseline, computed with
 so it updates in O(1) time/memory per point instead of storing the whole
 history to recompute mean/variance. A new point is scored by how many
 standard deviations it is from that baseline (z-score) *before* the point
-itself is folded into the baseline — otherwise a single spike could drag the
+itself is folded into the baseline, otherwise a single spike could drag the
 baseline toward itself and mask its own anomaly.
 
 - `|z| ≥ WARNING_Z_THRESHOLD` → warning
