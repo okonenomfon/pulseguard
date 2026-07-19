@@ -1,0 +1,17 @@
+services:
+  pulseguard:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - pulseguard-data:/app/data
+    environment:
+      - PORT=3000
+      - WARNING_Z_THRESHOLD=2.5
+      - CRITICAL_Z_THRESHOLD=4
+      - MIN_SAMPLES_FOR_DETECTION=10
+      # - ALERT_WEBHOOK_URL=https://hooks.slack.com/services/
+    restart: unless-stopped
+
+volumes:
+  pulseguard-data:
